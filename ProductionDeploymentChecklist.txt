@@ -1,0 +1,49 @@
+# Celery Scheduling Production Deployment Checklist
+
+## Pre-Deployment
+
+- [ ] **Redis/RabbitMQ cluster configured with persistence**
+- [ ] **Beat scheduler runs on single node only**
+- [ ] **All scheduled tasks tested with expected data volumes**
+- [ ] **Time zones properly configured (UTC recommended)**
+- [ ] **Task expiration times set appropriately**
+- [ ] **Retry policies configured for all tasks**
+- [ ] **Distributed locks implemented for singleton tasks**
+
+## Monitoring Setup
+
+- [ ] **Flower dashboard deployed and accessible**
+- [ ] **Prometheus metrics endpoint exposed**
+- [ ] **Grafana dashboards created for:**
+  - [ ] Task execution rates
+  - [ ] Task duration histograms
+  - [ ] Queue lengths
+  - [ ] Error rates
+  - [ ] Worker health
+
+## Alerting Configuration
+
+- [ ] **Alerts configured for:**
+  - [ ] Task failure rate > threshold
+  - [ ] Queue length > threshold
+  - [ ] Worker count below minimum
+  - [ ] Beat scheduler not running
+  - [ ] Task execution drift
+
+## Backup and Recovery
+
+- [ ] **Beat schedule file backed up**
+- [ ] **Database-backed scheduler considered for critical schedules**
+- [ ] **Recovery procedure documented and tested**
+
+## Security
+
+- [ ] **Broker connection encrypted (TLS)**
+- [ ] **Flower authentication enabled**
+- [ ] **Task arguments sanitized (no secrets in logs)**
+
+## Scaling
+
+- [ ] **Worker autoscaling configured**
+- [ ] **Queue-specific workers deployed**
+- [ ] **Resource limits set (memory, CPU)**
